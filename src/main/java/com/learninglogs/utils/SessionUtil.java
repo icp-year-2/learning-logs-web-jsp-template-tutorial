@@ -8,10 +8,9 @@ import jakarta.servlet.http.HttpSession;
  *
  * Wraps HttpSession operations into clean, reusable static methods.
  * Used by LoginServlet (create session), LogoutServlet (destroy session),
- * TopicServlet (read session + flash messages), and AuthenticationFilter (check session).
+ * TopicServlet (read session), and AuthenticationFilter (check session).
  *
- * Week 7: setAttribute, getAttribute, invalidateSession
- * Week 8: removeAttribute (for flash message cleanup)
+ * Complete from Week 7 tutorial.
  */
 public class SessionUtil {
 
@@ -38,10 +37,25 @@ public class SessionUtil {
         }
     }
 
-    public static void removeAttribute(HttpServletRequest request, String key) {
-        HttpSession session = request.getSession(false);
-        if (session != null) {
-            session.removeAttribute(key);
-        }
-    }
+    // ============================================================
+    // TODO 1: Add removeAttribute() Method
+    // ============================================================
+    // Add a new static method that removes an attribute from the
+    // session. Same safety pattern as getAttribute — use
+    // getSession(false) so we never create a new session.
+    //
+    // This method is needed to clean up flash messages after
+    // displaying them once. Without it, the success message would
+    // persist in the session and show on every page load.
+    //
+    // The complete code:
+    //
+    //   public static void removeAttribute(HttpServletRequest request, String key) {
+    //       HttpSession session = request.getSession(false);
+    //       if (session != null) {
+    //           session.removeAttribute(key);
+    //       }
+    //   }
+    //
+    // ============================================================
 }

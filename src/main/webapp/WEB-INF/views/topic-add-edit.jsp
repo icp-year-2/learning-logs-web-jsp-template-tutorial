@@ -3,23 +3,74 @@
 <!DOCTYPE html>
 <html lang="en">
 
-  <jsp:include page="/WEB-INF/templates/head.jsp">
-    <jsp:param name="title" value="Learning Log | Topic" />
-    <jsp:param name="cssFile" value="topic-add" />
-  </jsp:include>
+<%-- ============================================================
+     TODO 6: Refactor topic-add-edit.jsp to Use Templates
+     ============================================================
+     Replace the inline <head>, <header>, <nav>, and <footer>
+     sections with template includes. Same pattern as TODO 5.
+
+     1. Replace <head> (lines 7-13) with:
+
+     <jsp:include page="/WEB-INF/templates/head.jsp">
+       <jsp:param name="title" value="Learning Log | Topic" />
+       <jsp:param name="cssFile" value="topic-add" />
+     </jsp:include>
+
+     2. Replace <header> (lines 18-30) with:
+
+     <jsp:include page="/WEB-INF/templates/header.jsp" />
+
+     3. Replace <nav> (lines 32-38) with:
+
+     <jsp:include page="/WEB-INF/templates/nav.jsp">
+       <jsp:param name="back_title" value="Topics" />
+       <jsp:param name="back_href" value="${pageContext.request.contextPath}/topic" />
+       <jsp:param name="page_title" value="${empty topic ? 'Add Topic' : 'Edit Topic'}" />
+       <jsp:param name="add_title" value="" />
+       <jsp:param name="add_href" value="" />
+     </jsp:include>
+
+     4. Replace <footer> (lines 71-73) with:
+
+     <%@ include file="/WEB-INF/templates/footer.html" %>
+
+     NOTE: The nav back_title is "Topics" (not "Topic List") and
+     the page_title uses an EL ternary to show "Add Topic" or
+     "Edit Topic" depending on whether a topic object exists.
+     ============================================================ --%>
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Log</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/main.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/topic-add.css" />
+  </head>
 
   <body>
     <div class="page">
 
-      <jsp:include page="/WEB-INF/templates/header.jsp" />
+      <header class="header">
+        <div class="logo">
+          <a href="${pageContext.request.contextPath}/topic" style="text-decoration: none">
+            <img src="${pageContext.request.contextPath}/static/images/book.png" alt="LL" />
+          </a>
+          <h3>Learning Log</h3>
+        </div>
+        <div class="usersession">
+          <h3><c:out value="${sessionScope.user.username}" /></h3>
+          <a href="${pageContext.request.contextPath}/logout" class="logout"
+             onclick="return confirm('Are you sure you want to logout?');">Logout</a>
+        </div>
+      </header>
 
-      <jsp:include page="/WEB-INF/templates/nav.jsp">
-        <jsp:param name="back_title" value="Topics" />
-        <jsp:param name="back_href" value="${pageContext.request.contextPath}/topic" />
-        <jsp:param name="page_title" value="${empty topic ? 'Add Topic' : 'Edit Topic'}" />
-        <jsp:param name="add_title" value="" />
-        <jsp:param name="add_href" value="" />
-      </jsp:include>
+      <nav class="navbar">
+        <ul>
+          <li><a href="${pageContext.request.contextPath}/topic">&lt; Back (Topic List)</a></li>
+          <li><p>${empty topic ? 'Add Topic' : 'Edit Topic'}</p></li>
+          <li></li>
+        </ul>
+      </nav>
 
       <main class="content">
         <div class="topicContainer">
@@ -52,7 +103,9 @@
         </div>
       </main>
 
-      <%@ include file="/WEB-INF/templates/footer.html" %>
+      <footer class="footer">
+        <h3>&copy; Learning Logs</h3>
+      </footer>
 
     </div>
   </body>

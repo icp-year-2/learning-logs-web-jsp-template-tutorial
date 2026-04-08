@@ -31,16 +31,46 @@ import java.util.ArrayList;
  *   action=edit    -> update topic      -> redirect to /topic
  *   action=delete  -> delete topic      -> redirect to /topic
  *
- * Week 8 additions:
- *   - Flash messages: session-based success messages that survive redirects.
- *     doPost stores a "success" message in session before redirecting.
- *     doGet reads it from session, sets as request attribute, removes from session.
- *     This way the message displays once on topic-list.jsp and disappears on refresh.
+ * Complete from Week 7 — uses session userId for all operations,
+ * ownership checks on edit/delete.
  */
 @WebServlet("/topic")
 public class TopicServlet extends HttpServlet {
 
     private final TopicDao topicDao = new TopicDaoImpl();
+
+    // ============================================================
+    // TODO 7: Add Flash Messages
+    // ============================================================
+    // Flash messages display a one-time success notification after
+    // a redirect. Two parts:
+    //
+    // PART A — Read + clear flash message in doGet:
+    //   After the User user = ... line, add:
+    //
+    //   String success = (String) SessionUtil.getAttribute(request, "success");
+    //   if (success != null) {
+    //       request.setAttribute("success", success);
+    //       SessionUtil.removeAttribute(request, "success");
+    //   }
+    //
+    //   This reads the flash message from the SESSION (set by doPost),
+    //   transfers it to REQUEST scope (for the JSP), then removes it
+    //   from the SESSION so it only displays once.
+    //
+    // PART B — Set flash message before each redirect in doPost:
+    //   Before the redirect after successful add:
+    //     SessionUtil.setAttribute(request, "success", "Topic added successfully!");
+    //
+    //   Before the redirect after successful edit:
+    //     SessionUtil.setAttribute(request, "success", "Topic updated successfully!");
+    //
+    //   Before the redirect after successful delete:
+    //     SessionUtil.setAttribute(request, "success", "Topic deleted successfully!");
+    //
+    //   Do NOT set flash messages on validation errors — those use
+    //   request.setAttribute("error", ...) + forward (same request).
+    // ============================================================
 
     @Override
     protected void doGet(HttpServletRequest request,
@@ -49,13 +79,6 @@ public class TopicServlet extends HttpServlet {
 
         String action = request.getParameter("action");
         User user = (User) SessionUtil.getAttribute(request, "user");
-
-        // Flash message: read from session, set as request attribute, remove from session
-        String success = (String) SessionUtil.getAttribute(request, "success");
-        if (success != null) {
-            request.setAttribute("success", success);
-            SessionUtil.removeAttribute(request, "success");
-        }
 
         if (action == null) {
             ArrayList<Topic> topics = topicDao.fetchAllTopicsByUserId(user.getId());
@@ -129,7 +152,6 @@ public class TopicServlet extends HttpServlet {
                 return;
             }
 
-            SessionUtil.setAttribute(request, "success", "Topic added successfully!");
             response.sendRedirect(request.getContextPath() + "/topic");
         }
         else if ("edit".equals(action)) {
@@ -160,7 +182,6 @@ public class TopicServlet extends HttpServlet {
             Topic topic = new Topic(topicName.trim());
             topic.setId(topicId);
             topicDao.updateTopic(topic);
-            SessionUtil.setAttribute(request, "success", "Topic updated successfully!");
             response.sendRedirect(request.getContextPath() + "/topic");
         }
         else if ("delete".equals(action)) {
@@ -178,7 +199,6 @@ public class TopicServlet extends HttpServlet {
                 return;
             }
             topicDao.deleteTopic(topicId);
-            SessionUtil.setAttribute(request, "success", "Topic deleted successfully!");
             response.sendRedirect(request.getContextPath() + "/topic");
         }
     }
