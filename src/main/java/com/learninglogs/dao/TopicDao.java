@@ -24,7 +24,7 @@ public interface TopicDao {
     ArrayList<Topic> fetchAllTopicsByUserId(int userId);
     ArrayList<Topic> searchTopicsByUserId(int userId, String keyword);
 
-    // Ownership check — used by TopicServlet and EntryServlet (TODO 3)
+    // Ownership check — used by TopicServlet and EntryServlet
     // to verify a topic belongs to the logged-in user before allowing access.
     boolean checkUserForTopic(int userId, int topicId);
 }

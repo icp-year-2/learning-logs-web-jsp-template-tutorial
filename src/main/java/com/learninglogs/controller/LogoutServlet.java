@@ -30,40 +30,6 @@ public class LogoutServlet extends HttpServlet {
             throws ServletException, IOException {
         SessionUtil.invalidateSession(request);
 
-        // ============================================================
-        // TODO 7: Delete Cookies on Logout
-        // ============================================================
-        // After invalidating the session, delete the "username" cookie
-        // that was set during login (TODO 6).
-        //
-        // Without this, the username cookie would persist for its full
-        // 1-day lifetime even after the user explicitly logs out.
-        //
-        // Add this ONE line after SessionUtil.invalidateSession:
-        //
-        //   CookieUtil.deleteCookie(response, "username");
-        //
-        // CONCEPT: Deleting a cookie means sending the SAME cookie back
-        // with maxAge=0. The browser sees maxAge=0 and removes it.
-        //
-        // CookieUtil.deleteCookie handles this — it creates a cookie
-        // with the same name, empty value, maxAge=0, and same path("/").
-        //
-        // The path MUST match — if the original cookie was set with
-        // setPath("/") but you try to delete with a different path,
-        // the browser won't know which cookie to delete.
-        //
-        // FLOW:
-        //   User clicks Logout -> GET /logout
-        //     -> SessionUtil.invalidateSession (destroys session data)
-        //     -> CookieUtil.deleteCookie (removes username cookie)
-        //     -> redirect to /login (both session and cookies are gone)
-        //
-        // The complete code:
-        //
-        //   CookieUtil.deleteCookie(response, "username");
-        //
-        // ============================================================
         CookieUtil.deleteCookie(response, "username");
 
         response.sendRedirect(request.getContextPath() + "/login");
