@@ -10,18 +10,18 @@
      Replace the inline <head>, <header>, <nav>, and <footer>
      sections with template includes. Also add flash message display.
 
-     1. Replace <head> (lines 8-14) with:
+     1. Replace <head> (lines 52-58) with:
 
      <jsp:include page="/WEB-INF/templates/head.jsp">
        <jsp:param name="title" value="Learning Log | Topics" />
        <jsp:param name="cssFile" value="topic-list" />
      </jsp:include>
 
-     2. Replace <header> (lines 19-31) with:
+     2. Replace <header> (lines 63-75) with:
 
      <jsp:include page="/WEB-INF/templates/header.jsp" />
 
-     3. Replace <nav> (lines 33-39) with:
+     3. Replace <nav> (lines 77-83) with:
 
      <jsp:include page="/WEB-INF/templates/nav.jsp">
        <jsp:param name="back_title" value="" />
@@ -31,7 +31,7 @@
        <jsp:param name="add_href" value="${pageContext.request.contextPath}/topic?action=new" />
      </jsp:include>
 
-     4. Add flash message display at the top of <main>, before
+     4. Add flash message display at the top of <main> (line 85), before
         the search div:
 
      <c:if test="${not empty success}">
@@ -40,7 +40,7 @@
        </p>
      </c:if>
 
-     5. Replace <footer> (lines 73-75) with:
+     5. Replace <footer> (lines 117-119) with:
 
      <%@ include file="/WEB-INF/templates/footer.html" %>
 

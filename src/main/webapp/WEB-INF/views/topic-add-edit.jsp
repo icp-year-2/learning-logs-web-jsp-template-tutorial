@@ -9,18 +9,18 @@
      Replace the inline <head>, <header>, <nav>, and <footer>
      sections with template includes. Same pattern as TODO 5.
 
-     1. Replace <head> (lines 7-13) with:
+     1. Replace <head> (lines 42-48) with:
 
      <jsp:include page="/WEB-INF/templates/head.jsp">
        <jsp:param name="title" value="Learning Log | Topic" />
        <jsp:param name="cssFile" value="topic-add" />
      </jsp:include>
 
-     2. Replace <header> (lines 18-30) with:
+     2. Replace <header> (lines 53-65) with:
 
      <jsp:include page="/WEB-INF/templates/header.jsp" />
 
-     3. Replace <nav> (lines 32-38) with:
+     3. Replace <nav> (lines 67-73) with:
 
      <jsp:include page="/WEB-INF/templates/nav.jsp">
        <jsp:param name="back_title" value="Topics" />
@@ -30,7 +30,7 @@
        <jsp:param name="add_href" value="" />
      </jsp:include>
 
-     4. Replace <footer> (lines 71-73) with:
+     4. Replace <footer> (lines 106-108) with:
 
      <%@ include file="/WEB-INF/templates/footer.html" %>
 
