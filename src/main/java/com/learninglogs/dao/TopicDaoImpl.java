@@ -252,58 +252,6 @@ public class TopicDaoImpl implements TopicDao {
         return topics;
     }
 
-    // ============================================================
-    // TODO 2: Implement Ownership Check
-    // ============================================================
-    // Implement the checkUserForTopic method declared in TopicDao.
-    //
-    // This method queries the database to check if a topic belongs
-    // to a specific user.
-    //
-    // Steps:
-    //   1. SQL: SELECT user_id FROM topics WHERE id = ?
-    //   2. Set the topicId parameter
-    //   3. Execute the query
-    //   4. If a result exists, get the user_id from the result
-    //   5. Return true if user_id matches the passed userId
-    //   6. Return false if no result or user_id doesn't match
-    //
-    // CONCEPT: This is the same JDBC pattern you've used since Week 2.
-    // The key insight is the COMPARISON: we're not just fetching data,
-    // we're checking if the user_id in the database matches the
-    // logged-in user's ID.
-    //
-    // This prevents URL manipulation attacks:
-    //   testuser (id=1) tries: /entry?topicid=6
-    //   Topic 6 has user_id=2 (demouser's topic)
-    //   checkUserForTopic(1, 6) → 1 != 2 → returns false
-    //   EntryServlet redirects to /topic (access denied)
-    //
-    // The complete code:
-    //
-    //   @Override
-    //   public boolean checkUserForTopic(int userId, int topicId) {
-    //       Connection conn = null;
-    //       try {
-    //           conn = DatabaseConnection.getConnection();
-    //           String sql = "SELECT user_id FROM topics WHERE id = ?";
-    //           PreparedStatement statement = conn.prepareStatement(sql);
-    //           statement.setInt(1, topicId);
-    //           ResultSet rs = statement.executeQuery();
-    //           if (rs.next()) {
-    //               int topicUserId = rs.getInt("user_id");
-    //               return userId == topicUserId;
-    //           }
-    //           return false;
-    //       } catch (SQLException e) {
-    //           System.out.println("Error checking topic ownership: " + e.getMessage());
-    //           return false;
-    //       } finally {
-    //           DatabaseConnection.closeConnection(conn);
-    //       }
-    //   }
-    //
-    // ============================================================
     @Override
     public boolean checkUserForTopic(int userId, int topicId) {
         Connection conn = null;

@@ -122,7 +122,7 @@ public class EntryServlet extends HttpServlet {
                           HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Ownership check (same as doGet — see TODO 3)
+        // Ownership check (same as doGet)
         int topicId;
         try {
             topicId = Integer.parseInt(request.getParameter("topicid"));
