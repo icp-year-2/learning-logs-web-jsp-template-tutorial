@@ -93,6 +93,10 @@ public class EntryServlet extends HttpServlet {
                 return;
             }
             Entry entry = entryDao.findEntryById(entryId);
+            if (entry == null || entry.getTopicId() != topicId) {
+                response.sendRedirect(request.getContextPath() + "/entry?topicid=" + topicId);
+                return;
+            }
             Topic topic = topicDao.findTopicById(topicId);
             request.setAttribute("entry", entry);
             request.setAttribute("topic", topic);
@@ -169,6 +173,11 @@ public class EntryServlet extends HttpServlet {
                 response.sendRedirect(request.getContextPath() + "/entry?topicid=" + topicId);
                 return;
             }
+            Entry existing = entryDao.findEntryById(entryId);
+            if (existing == null || existing.getTopicId() != topicId) {
+                response.sendRedirect(request.getContextPath() + "/entry?topicid=" + topicId);
+                return;
+            }
             String title = request.getParameter("title");
             String text = request.getParameter("text");
             String link = request.getParameter("link");
@@ -177,9 +186,8 @@ public class EntryServlet extends HttpServlet {
             if (title == null || title.trim().isEmpty()
                     || text == null || text.trim().isEmpty()) {
                 request.setAttribute("error", "Title and description are required.");
-                Entry entry = entryDao.findEntryById(entryId);
                 Topic topic = topicDao.findTopicById(topicId);
-                request.setAttribute("entry", entry);
+                request.setAttribute("entry", existing);
                 request.setAttribute("topic", topic);
                 request.getRequestDispatcher("/WEB-INF/views/entry-add-edit.jsp")
                        .forward(request, response);
@@ -199,6 +207,11 @@ public class EntryServlet extends HttpServlet {
             try {
                 entryId = Integer.parseInt(request.getParameter("entryid"));
             } catch (NumberFormatException e) {
+                response.sendRedirect(request.getContextPath() + "/entry?topicid=" + topicId);
+                return;
+            }
+            Entry existing = entryDao.findEntryById(entryId);
+            if (existing == null || existing.getTopicId() != topicId) {
                 response.sendRedirect(request.getContextPath() + "/entry?topicid=" + topicId);
                 return;
             }
